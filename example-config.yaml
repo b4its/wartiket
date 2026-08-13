@@ -1,0 +1,59 @@
+# Example event config for TicketRush Pro (PRD §9)
+event:
+  name: "Concert XYZ"
+  provider: "mock"
+
+  saleStart:
+    date: "2026-10-01"
+    time: "10:00:00"
+    timezone: "Asia/Makassar"
+
+  ticket:
+    quantity: 2
+    maxPrice: 3000000
+
+  preferences:
+    - category: "VIP A"
+      priority: 1
+    - category: "VIP B"
+      priority: 2
+    - category: "CAT 1"
+      priority: 3
+
+buyer:
+  name: "User Name"
+  email: "user@example.com"
+  phone: "+6281234567890"
+  identity:
+    type: "KTP"
+    value: "3171xxxxxxxxxxxx"
+  address: "Jl. Example No. 123"
+  city: "Jakarta"
+  postalCode: "12345"
+
+runProfile: "performance"  # balanced | performance | debug
+
+polling:
+  over60MinMs: 60000
+  over30MinMs: 30000
+  over10MinMs: 10000
+  over2MinMs: 5000
+  under2MinMs: 1000
+
+retry:
+  baseDelayMs: 250
+  jitterMs: 100
+  budgets:
+    availability_check: 5
+    checkout_navigation: 3
+    reservation: 2
+
+rateLimit:
+  capacity: 10
+  refillPerSec: 2
+
+concurrency:
+  availabilityWorkers: 1
+  checkoutWorkers: 1
+  telemetryWorkers: 1
+  notificationWorkers: 2
